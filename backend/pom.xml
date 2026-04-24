@@ -18,7 +18,7 @@
     <description>Secure end-to-end encrypted real-time chat backend</description>
 
     <properties>
-        <java.version>17</java.version>
+        <java.version>25</java.version>
         <jjwt.version>0.11.5</jjwt.version>
     </properties>
 
@@ -81,4 +81,3 @@
         </plugins>
     </build>
 </project>
-
