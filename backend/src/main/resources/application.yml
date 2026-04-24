@@ -1,0 +1,27 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/secure_chat}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  sql:
+    init:
+      mode: always
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  jwt-secret: ${JWT_SECRET:ZmFrZS1kZW1vLXNlY3JldC1yZXBsYWNlLXdpdGgtYS1sb25nLWJhc2U2NC12YWx1ZS0xMjM0NTY3ODkw}
+  jwt-expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors-allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:5173,http://127.0.0.1:5173}
